@@ -16,14 +16,17 @@ juce_add_plugin(RohitJiRoomStudio
   PLUGIN_CODE Rjrs
   FORMATS VST3
   PRODUCT_NAME "Rohit Ji Room Studio"
+  BUNDLE_ID com.rohitji.roomstudio
   IS_SYNTH FALSE
   NEEDS_MIDI_INPUT FALSE
   NEEDS_MIDI_OUTPUT FALSE
   COPY_PLUGIN_AFTER_BUILD FALSE)
 
-target_sources(RohitJiRoomStudio PRIVATE
-  Source/PluginProcessor.cpp
-  Source/PluginEditor.cpp)
+# Source files chahe Source folder mein hon ya seedhe root mein, dono chalega
+file(GLOB PLUGIN_SOURCES
+  "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
+target_sources(RohitJiRoomStudio PRIVATE ${PLUGIN_SOURCES})
 
 target_compile_definitions(RohitJiRoomStudio PUBLIC
   JUCE_WEB_BROWSER=0
