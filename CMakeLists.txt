@@ -22,7 +22,6 @@ juce_add_plugin(RohitJiRoomStudio
   NEEDS_MIDI_OUTPUT FALSE
   COPY_PLUGIN_AFTER_BUILD FALSE)
 
-# Source files chahe Source folder mein hon ya seedhe root mein, dono chalega
 file(GLOB PLUGIN_SOURCES
   "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
