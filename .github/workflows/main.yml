@@ -1,0 +1,37 @@
+name: Build Windows Plugin
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        shell: pwsh
+        run: cmake -B build
+
+      - name: Build
+        shell: pwsh
+        run: cmake --build build --config Release --parallel
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Make Setup.exe
+        shell: pwsh
+        run: |
+          $vst = (Get-ChildItem -Path build -Recurse -Directory -Filter "*.vst3" | Select-Object -First 1).FullName
+          Write-Host "VST3 found at: $vst"
+          Copy-Item -Path $vst -Destination "vst_out" -Recurse
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: RohitJi-Room-Studio-Setup
+          path: Output/*.exe
